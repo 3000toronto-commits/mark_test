@@ -1,0 +1,653 @@
+<style>
+  .fd-planning-test {
+    --fd-main: #77408C;
+    --fd-light: #EDE0F3;
+    --fd-white: #ffffff;
+    --fd-text: #24182B;
+    --fd-muted: #706177;
+    --fd-border: rgba(119, 64, 140, 0.18);
+    --fd-shadow: 0 14px 32px rgba(69, 35, 84, 0.16);
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 757px;
+    height: 450px;
+    margin: 28px auto;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: var(--fd-text);
+  }
+
+  .fd-planning-test *,
+  .fd-planning-test *::before,
+  .fd-planning-test *::after {
+    box-sizing: border-box;
+  }
+
+  .fd-planning-test__inner {
+    height: 100%;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #EDE0F3 0%, #FAF5FC 100%);
+    border: 1px solid rgba(119, 64, 140, 0.14);
+    box-shadow: var(--fd-shadow);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fd-planning-test__header {
+    flex: 0 0 auto;
+  }
+
+  .fd-planning-test__label {
+    display: inline-flex;
+    margin-bottom: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(119, 64, 140, 0.1);
+    color: var(--fd-main);
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .fd-planning-test__title {
+    margin: 0;
+    color: var(--fd-main);
+    font-size: 24px;
+    line-height: 1.12;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+  }
+
+  .fd-planning-test__subtitle {
+    margin: 6px 0 0;
+    color: var(--fd-muted);
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .fd-planning-test__topline {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fd-planning-test__counter {
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--fd-white);
+    color: var(--fd-main);
+    border: 1px solid var(--fd-border);
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+
+  .fd-planning-test__progress {
+    flex: 1 1 auto;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(119, 64, 140, 0.12);
+    overflow: hidden;
+  }
+
+  .fd-planning-test__progress-bar {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--fd-main);
+    transition: width 0.2s ease;
+  }
+
+  .fd-planning-test__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: var(--fd-white);
+    border: 1px solid var(--fd-border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fd-planning-test__panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+
+  .fd-planning-test__panel::-webkit-scrollbar,
+  .fd-planning-test__result-text::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  .fd-planning-test__panel::-webkit-scrollbar-track,
+  .fd-planning-test__result-text::-webkit-scrollbar-track {
+    background: rgba(119, 64, 140, 0.08);
+    border-radius: 999px;
+  }
+
+  .fd-planning-test__panel::-webkit-scrollbar-thumb,
+  .fd-planning-test__result-text::-webkit-scrollbar-thumb {
+    background: rgba(119, 64, 140, 0.45);
+    border-radius: 999px;
+  }
+
+  .fd-planning-test__question {
+    margin: 0 0 14px;
+    color: var(--fd-text);
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+
+  .fd-planning-test__answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .fd-planning-test__answer {
+    width: 100%;
+    min-height: 58px;
+    padding: 11px 12px;
+    border: 1px solid rgba(119, 64, 140, 0.18);
+    border-radius: 13px;
+    background: #FBF8FD;
+    color: var(--fd-text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .fd-planning-test__answer:hover {
+    border-color: rgba(119, 64, 140, 0.42);
+    background: #F5EDF9;
+  }
+
+  .fd-planning-test__answer--selected {
+    border-color: var(--fd-main);
+    background: var(--fd-main);
+    color: var(--fd-white);
+  }
+
+  .fd-planning-test__hint {
+    min-height: 17px;
+    margin: 0;
+    color: #9A3F3F;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .fd-planning-test__actions {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .fd-planning-test__button {
+    appearance: none;
+    border-radius: 13px;
+    padding: 10px 16px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 850;
+    cursor: pointer;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .fd-planning-test__button:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .fd-planning-test__button:disabled {
+    cursor: default;
+    opacity: 0.45;
+    transform: none;
+  }
+
+  .fd-planning-test__button--primary {
+    border: 1px solid var(--fd-main);
+    background: var(--fd-main);
+    color: var(--fd-white);
+    box-shadow: 0 8px 18px rgba(119, 64, 140, 0.22);
+  }
+
+  .fd-planning-test__button--secondary {
+    border: 1px solid rgba(119, 64, 140, 0.3);
+    background: var(--fd-white);
+    color: var(--fd-main);
+  }
+
+  .fd-planning-test__result {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .fd-planning-test__result-score {
+    display: inline-flex;
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(119, 64, 140, 0.1);
+    color: var(--fd-main);
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 850;
+  }
+
+  .fd-planning-test__result-title {
+    margin: 0;
+    color: var(--fd-main);
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 850;
+  }
+
+  .fd-planning-test__result-text {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+    color: var(--fd-text);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 640px) {
+    .fd-planning-test {
+      max-width: 100%;
+      height: 450px;
+      margin: 22px 0;
+    }
+
+    .fd-planning-test__inner {
+      padding: 14px;
+      border-radius: 20px;
+      gap: 9px;
+    }
+
+    .fd-planning-test__title {
+      font-size: 20px;
+    }
+
+    .fd-planning-test__subtitle {
+      font-size: 12px;
+    }
+
+    .fd-planning-test__topline {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fd-planning-test__progress {
+      width: 100%;
+    }
+
+    .fd-planning-test__body {
+      padding: 12px;
+    }
+
+    .fd-planning-test__question {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .fd-planning-test__answers {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .fd-planning-test__answer {
+      min-height: auto;
+      font-size: 13px;
+      padding: 9px 10px;
+    }
+
+    .fd-planning-test__button {
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+  }
+</style>
+
+<section class="fd-planning-test" data-fd-planning-test>
+  <div class="fd-planning-test__inner">
+    <div class="fd-planning-test__header">
+      <div class="fd-planning-test__label">Интерактивный тест</div>
+      <h2 class="fd-planning-test__title">Какой метод планирования кодов выбрать</h2>
+      <p class="fd-planning-test__subtitle">
+        Ответьте на 12 вопросов и получите рекомендацию для бюджета маркировки.
+      </p>
+    </div>
+
+    <div class="fd-planning-test__topline">
+      <div class="fd-planning-test__counter" data-fd-test-counter>
+        Вопрос 1 из 12
+      </div>
+      <div class="fd-planning-test__progress" aria-hidden="true">
+        <span class="fd-planning-test__progress-bar" data-fd-test-progress></span>
+      </div>
+    </div>
+
+    <div class="fd-planning-test__body" aria-live="polite">
+      <div class="fd-planning-test__panel" data-fd-test-panel></div>
+
+      <p class="fd-planning-test__hint" data-fd-test-hint></p>
+
+      <div class="fd-planning-test__actions">
+        <button class="fd-planning-test__button fd-planning-test__button--secondary" type="button" data-fd-test-prev>
+          Назад
+        </button>
+        <button class="fd-planning-test__button fd-planning-test__button--primary" type="button" data-fd-test-next>
+          Далее
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const tests = document.querySelectorAll("[data-fd-planning-test]");
+    if (!tests.length) return;
+
+    const questions = [
+      {
+        question: "Какую долю стоимость кодов маркировки занимает в себестоимости единицы продукции?",
+        answers: [
+          { text: "До 0,5%", score: 0 },
+          { text: "От 0,5 до 1%", score: 1 },
+          { text: "Больше 1% или доля заметна для маржи", score: 2 }
+        ]
+      },
+      {
+        question: "В какой упаковке компания выпускает продукцию?",
+        answers: [
+          { text: "Крупная упаковка, кодов немного", score: 0 },
+          { text: "Смешанный формат упаковок", score: 1 },
+          { text: "Мелкая упаковка, кодов много", score: 2 }
+        ]
+      },
+      {
+        question: "Насколько стабильны ассортимент и структура продаж?",
+        answers: [
+          { text: "Почти не меняются", score: 0 },
+          { text: "Меняются умеренно", score: 1 },
+          { text: "Часто меняются SKU, упаковки, каналы продаж", score: 2 }
+        ]
+      },
+      {
+        question: "В каких единицах компания планирует производство?",
+        answers: [
+          { text: "В упаковках или штуках, которые совпадают с единицами маркировки", score: 0 },
+          { text: "В натуральных показателях, но нужны пересчеты", score: 1 },
+          { text: "Только в тоннах, литрах, деньгах или укрупненных показателях", score: 2 }
+        ]
+      },
+      {
+        question: "Есть ли в учете фактические данные за прошлый год по количеству выпущенных или реализованных упаковок?",
+        answers: [
+          { text: "Да, данные полные и надежные", score: 0 },
+          { text: "Данные есть, но требуют очистки", score: 1 },
+          { text: "Данных нет или им нельзя доверять", score: 2 }
+        ]
+      },
+      {
+        question: "Насколько часто меняется размер упаковки?",
+        answers: [
+          { text: "Редко", score: 0 },
+          { text: "Иногда", score: 1 },
+          { text: "Часто, упаковка зависит от клиента, канала или партии", score: 2 }
+        ]
+      },
+      {
+        question: "Насколько критична точность планирования расходов на коды для бюджета?",
+        answers: [
+          { text: "Ошибка почти не влияет на бюджет", score: 0 },
+          { text: "Влияет, но несущественно", score: 1 },
+          { text: "Ошибка заметно искажает себестоимость, маржу или бюджет подразделений", score: 2 }
+        ]
+      },
+      {
+        question: "Нужно ли распределять стоимость кодов по подразделениям, видам продукции или центрам затрат?",
+        answers: [
+          { text: "Нет, достаточно общей суммы", score: 0 },
+          { text: "Желательно, но не критично", score: 1 },
+          { text: "Обязательно для управленческого учета или закрытия периода", score: 2 }
+        ]
+      },
+      {
+        question: "Готова ли учетная система пересчитывать привычные единицы измерения в упаковки, по которым нужны коды?",
+        answers: [
+          { text: "Да, механизм уже настроен", score: 0 },
+          { text: "Частично, нужны доработки", score: 1 },
+          { text: "Нет, пересчет пока делают вручную или не делают", score: 2 }
+        ]
+      },
+      {
+        question: "Какой объем операций с маркированной продукцией ожидается?",
+        answers: [
+          { text: "Небольшой: мало SKU, партий и отгрузок", score: 0 },
+          { text: "Средний", score: 1 },
+          { text: "Большой: много SKU, партий, складов или отгрузок", score: 2 }
+        ]
+      },
+      {
+        question: "Как финансовая служба планирует контролировать расходы на коды маркировки?",
+        answers: [
+          { text: "Одной общей статьей бюджета", score: 0 },
+          { text: "По товарным группам или направлениям", score: 1 },
+          { text: "По каждому виду продукции, упаковке или подразделению", score: 2 }
+        ]
+      },
+      {
+        question: "Готова ли компания потратить ресурсы на настройку детального планирования в ERP?",
+        answers: [
+          { text: "Нет, трудозатраты не окупятся", score: 0 },
+          { text: "Готова к частичной настройке", score: 1 },
+          { text: "Да, точность важнее трудозатрат", score: 2 }
+        ]
+      }
+    ];
+
+    const results = [
+      {
+        min: 0,
+        max: 8,
+        title: "Укрупненное планирование",
+        text: "Компании достаточно планировать расходы на коды общей суммой: в стоимостном выражении, по экспертной оценке или по укрупненному нормативу. Такой вариант подходит, если стоимость кодов несущественна для себестоимости, ассортимент стабилен, объем операций небольшой, а детальная настройка учета потребует больше ресурсов, чем даст пользы."
+      },
+      {
+        min: 9,
+        max: 16,
+        title: "Экстраполяция с корректировками",
+        text: "Компании можно взять за основу факт прошлого периода: количество выпущенных или реализованных упаковок и плановый коэффициент роста. Но расчет нельзя делать механически. Его нужно скорректировать на изменения ассортимента, упаковки, каналов продаж, запуск новых SKU и ожидаемые объемы выпуска."
+      },
+      {
+        min: 17,
+        max: 24,
+        title: "Детальное планирование",
+        text: "Компании лучше сразу настраивать детальное планирование. Учетная система должна переводить производственные единицы в единицы маркировки и рассчитывать потребность в кодах по SKU, упаковкам, подразделениям или центрам затрат. Такой подход оправдан, если кодов много, упаковка мелкая, ассортимент меняется, а ошибка в планировании влияет на себестоимость, маржу или бюджет подразделений."
+      }
+    ];
+
+    tests.forEach(function (test) {
+      const counterNode = test.querySelector("[data-fd-test-counter]");
+      const progressNode = test.querySelector("[data-fd-test-progress]");
+      const panelNode = test.querySelector("[data-fd-test-panel]");
+      const hintNode = test.querySelector("[data-fd-test-hint]");
+      const prevButton = test.querySelector("[data-fd-test-prev]");
+      const nextButton = test.querySelector("[data-fd-test-next]");
+
+      let currentIndex = 0;
+      let isResult = false;
+      const userAnswers = new Array(questions.length).fill(null);
+
+      function getTotalScore() {
+        return userAnswers.reduce(function (sum, answerIndex, questionIndex) {
+          if (answerIndex === null) return sum;
+          return sum + questions[questionIndex].answers[answerIndex].score;
+        }, 0);
+      }
+
+      function getResult(score) {
+        return results.find(function (item) {
+          return score >= item.min && score <= item.max;
+        });
+      }
+
+      function updateTopline() {
+        if (isResult) {
+          counterNode.textContent = "Результат теста";
+          progressNode.style.width = "100%";
+          return;
+        }
+
+        counterNode.textContent = "Вопрос " + (currentIndex + 1) + " из " + questions.length;
+        progressNode.style.width = (((currentIndex + 1) / questions.length) * 100) + "%";
+      }
+
+      function renderQuestion() {
+        isResult = false;
+        updateTopline();
+
+        const question = questions[currentIndex];
+        const selectedAnswer = userAnswers[currentIndex];
+
+        panelNode.innerHTML = "";
+
+        const title = document.createElement("h3");
+        title.className = "fd-planning-test__question";
+        title.textContent = question.question;
+
+        const answers = document.createElement("div");
+        answers.className = "fd-planning-test__answers";
+
+        question.answers.forEach(function (answer, answerIndex) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "fd-planning-test__answer";
+          button.textContent = answer.text;
+          button.setAttribute("aria-pressed", selectedAnswer === answerIndex ? "true" : "false");
+
+          if (selectedAnswer === answerIndex) {
+            button.classList.add("fd-planning-test__answer--selected");
+          }
+
+          button.addEventListener("click", function () {
+            userAnswers[currentIndex] = answerIndex;
+            hintNode.textContent = "";
+            renderQuestion();
+          });
+
+          answers.appendChild(button);
+        });
+
+        panelNode.appendChild(title);
+        panelNode.appendChild(answers);
+
+        prevButton.disabled = currentIndex === 0;
+        prevButton.textContent = "Назад";
+        nextButton.textContent = currentIndex === questions.length - 1 ? "Показать результат" : "Далее";
+      }
+
+      function renderResult() {
+        isResult = true;
+        updateTopline();
+
+        const score = getTotalScore();
+        const result = getResult(score);
+
+        panelNode.innerHTML = "";
+
+        const resultBlock = document.createElement("div");
+        resultBlock.className = "fd-planning-test__result";
+
+        const scoreNode = document.createElement("div");
+        scoreNode.className = "fd-planning-test__result-score";
+        scoreNode.textContent = "Ваш результат: " + score + " из 24";
+
+        const titleNode = document.createElement("h3");
+        titleNode.className = "fd-planning-test__result-title";
+        titleNode.textContent = result.title;
+
+        const textNode = document.createElement("p");
+        textNode.className = "fd-planning-test__result-text";
+        textNode.textContent = result.text;
+
+        resultBlock.appendChild(scoreNode);
+        resultBlock.appendChild(titleNode);
+        resultBlock.appendChild(textNode);
+        panelNode.appendChild(resultBlock);
+
+        hintNode.textContent = "";
+        prevButton.disabled = false;
+        prevButton.textContent = "К вопросам";
+        nextButton.textContent = "Пройти заново";
+      }
+
+      prevButton.addEventListener("click", function () {
+        hintNode.textContent = "";
+
+        if (isResult) {
+          isResult = false;
+          currentIndex = questions.length - 1;
+          renderQuestion();
+          return;
+        }
+
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          renderQuestion();
+        }
+      });
+
+      nextButton.addEventListener("click", function () {
+        if (isResult) {
+          userAnswers.fill(null);
+          currentIndex = 0;
+          hintNode.textContent = "";
+          renderQuestion();
+          return;
+        }
+
+        if (userAnswers[currentIndex] === null) {
+          hintNode.textContent = "Выберите вариант ответа, чтобы перейти дальше.";
+          return;
+        }
+
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          hintNode.textContent = "";
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      });
+
+      renderQuestion();
+    });
+  })();
+</script>
